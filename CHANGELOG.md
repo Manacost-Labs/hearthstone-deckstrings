@@ -5,6 +5,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Added shared Standard and Wild regression cases for Assemble, C’Thun,
+  Herald and multiple sideboard owners from December 2026.
+- Updated build and test dependencies, switched Python dependency updates to
+  uv and migrated .NET tests to Microsoft.Testing.Platform.
+- Documented the repository architecture and refreshed package source links.
+  The public API and version 1 wire format remain unchanged.
+
 ## [Manacost 1.0.0] - 2026-08-12
 
 ### Added

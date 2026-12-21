@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <DeckstringsPackageSource Condition="'$(DeckstringsPackageSource)' == ''">../../src/ManacostLabs.Deckstrings/bin/Release</DeckstringsPackageSource>
-    <DeckstringsPackageVersion Condition="'$(DeckstringsPackageVersion)' == ''">1.0.0</DeckstringsPackageVersion>
+    <DeckstringsPackageVersion Condition="'$(DeckstringsPackageVersion)' == ''">1.0.1</DeckstringsPackageVersion>
     <RestoreSources>$(DeckstringsPackageSource)</RestoreSources>
   </PropertyGroup>
   <ItemGroup>

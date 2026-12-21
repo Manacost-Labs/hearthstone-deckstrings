@@ -15,7 +15,7 @@ updates:
           - patch
     open-pull-requests-limit: 10
 
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /packages/python
     schedule:
       interval: weekly

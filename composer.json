@@ -3,7 +3,7 @@
 	"description": "Dependency-free Hearthstone deckstring codec, validation, and clipboard export library",
 	"type": "library",
 	"license": "ISC",
-	"homepage": "https://github.com/Manacost-Labs/deckstrings",
+	"homepage": "https://github.com/Manacost-Labs/hearthstone-deckstrings",
 	"keywords": [
 		"hearthstone",
 		"deckstrings"
@@ -57,6 +57,7 @@
 			"/CONTRIBUTING.md",
 			"/RELEASE_CHECKLIST.md",
 			"/ROADMAP.md",
+			"/TestResults",
 			"/composer.lock",
 			"/coverage",
 			"/dist",
@@ -64,6 +65,7 @@
 			"/docs",
 			"/examples",
 			"/fixtures",
+			"/global.json",
 			"/node_modules",
 			"/package.json",
 			"/packages/dotnet",
@@ -89,8 +91,8 @@
 		]
 	},
 	"support": {
-		"issues": "https://github.com/Manacost-Labs/deckstrings/issues",
-		"source": "https://github.com/Manacost-Labs/deckstrings"
+		"issues": "https://github.com/Manacost-Labs/hearthstone-deckstrings/issues",
+		"source": "https://github.com/Manacost-Labs/hearthstone-deckstrings"
 	},
 	"minimum-stability": "stable",
 	"prefer-stable": true

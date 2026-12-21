@@ -1,7 +1,7 @@
 # Hearthstone Deckstrings
 
-[![CI](https://github.com/Manacost-Labs/deckstrings/actions/workflows/ci.yml/badge.svg)](https://github.com/Manacost-Labs/deckstrings/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/Manacost-Labs/deckstrings/actions/workflows/codeql.yml/badge.svg)](https://github.com/Manacost-Labs/deckstrings/actions/workflows/codeql.yml)
+[![CI](https://github.com/Manacost-Labs/hearthstone-deckstrings/actions/workflows/ci.yml/badge.svg)](https://github.com/Manacost-Labs/hearthstone-deckstrings/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Manacost-Labs/hearthstone-deckstrings/actions/workflows/codeql.yml/badge.svg)](https://github.com/Manacost-Labs/hearthstone-deckstrings/actions/workflows/codeql.yml)
 [![npm](https://img.shields.io/npm/v/@manacost-labs/deckstrings)](https://www.npmjs.com/package/@manacost-labs/deckstrings)
 [![PyPI](https://img.shields.io/pypi/v/manacost-deckstrings.svg?label=PyPI&logo=python&cacheSeconds=3600)](https://pypi.org/project/manacost-deckstrings/)
 [![NuGet](https://img.shields.io/nuget/v/ManacostLabs.Deckstrings)](https://www.nuget.org/packages/ManacostLabs.Deckstrings)
@@ -13,9 +13,7 @@ TypeScript, PHP, Python, and .NET. All four implementations share one public
 contract and the same golden fixtures, including sideboards and full clipboard
 exports.
 
-> **Release status:** `1.0.0` is the first stable cross-language release and is
-> publicly available on npm, Packagist, PyPI, and NuGet. The install commands
-> below are the supported production path.
+[Install](#install) · [Architecture](#repository-architecture) · [API](docs/API.md) · [Compatibility](#compatibility-promise) · [Development](#development)
 
 ## Install
 
@@ -165,6 +163,29 @@ for an unknown card. Names must be non-blank single-line strings, and costs
 must be non-negative integers no larger than `2,147,483,647`. The resolver is
 presentation-only and never changes the encoded deckstring.
 
+## Repository architecture
+
+Each package runs independently. The [wire format and JSON schemas](spec/README.md)
+define the contract. The [shared test vectors](fixtures/README.md) give every
+implementation the same inputs and expected outputs.
+
+```mermaid
+flowchart TD
+    Spec["spec/ · wire format and schemas"] --> Cases["fixtures/ · shared test vectors"]
+    Cases --> JS["TypeScript · src/ + test/"]
+    Cases --> PHP["PHP · packages/php/"]
+    Cases --> PY["Python · packages/python/"]
+    Cases --> NET["C# · packages/dotnet/"]
+    JS --> NPM["npm"]
+    PHP --> Composer["Packagist"]
+    PY --> PyPI["PyPI"]
+    NET --> NuGet["NuGet"]
+```
+
+- [Examples](examples/) show how to use the packages in applications.
+- [Scripts](scripts/) check schemas, package versions and release artifacts.
+- [Workflows](.github/workflows/) run the language test suites and build releases.
+
 ## Compatibility promise
 
 Every implementation reads [fixtures/deckstrings.json](fixtures/deckstrings.json),
@@ -172,6 +193,12 @@ Every implementation reads [fixtures/deckstrings.json](fixtures/deckstrings.json
 directly. A behavior change is not accepted until the shared contract and all
 language jobs agree. Legacy deckstrings without a sideboard marker remain
 supported; encoders always produce canonical output.
+
+The [December 2026 samples](fixtures/README.md) cover Standard and Wild decks
+from Reign of the Black Empire. Assemble choices happen during play. The deck
+code stores the card that offers the choice. Deck-building selections such as
+Zilliax modules use sideboard entries keyed by the owning card. Canonical
+encoding can reorder those entries while preserving their owners and counts.
 
 ## Development
 
@@ -183,20 +210,20 @@ npm run verify
 
 # Shared schemas
 uv sync --project packages/python --locked --all-extras
-uv run --project packages/python --locked python scripts/validate_fixtures.py
-uv run --project packages/python --locked python scripts/check_versions.py
+uv run --project packages/python --locked --all-extras python scripts/validate_fixtures.py
+uv run --project packages/python --locked --all-extras python scripts/check_versions.py
 
 # PHP
 composer install --no-scripts --no-plugins
 composer check
 
 # Python
-uv run --project packages/python --locked pytest packages/python/tests
-uv run --project packages/python --locked ruff check packages/python
-uv run --project packages/python --locked mypy packages/python/src
+uv run --project packages/python --locked --all-extras pytest packages/python/tests
+uv run --project packages/python --locked --all-extras ruff check packages/python
+uv run --project packages/python --locked --all-extras mypy packages/python/src
 
 # .NET
-dotnet test packages/dotnet/tests/ManacostLabs.Deckstrings.Tests/ManacostLabs.Deckstrings.Tests.csproj -c Release
+dotnet test --project packages/dotnet/tests/ManacostLabs.Deckstrings.Tests/ManacostLabs.Deckstrings.Tests.csproj -c Release
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [the release process](docs/RELEASING.md),

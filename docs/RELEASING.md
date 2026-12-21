@@ -231,7 +231,7 @@ uv run --project packages/python --locked --all-extras ruff check packages/pytho
 uv run --project packages/python --locked --all-extras python -m build packages/python --no-isolation
 uv run --project packages/python --locked --all-extras twine check packages/python/dist/*
 
-dotnet test packages/dotnet/tests/ManacostLabs.Deckstrings.Tests/ManacostLabs.Deckstrings.Tests.csproj --configuration Release
+dotnet test --project packages/dotnet/tests/ManacostLabs.Deckstrings.Tests/ManacostLabs.Deckstrings.Tests.csproj --configuration Release
 dotnet run --project packages/dotnet/tests/ManacostLabs.Deckstrings.Compatibility/ManacostLabs.Deckstrings.Compatibility.csproj --configuration Release -- fixtures/deckstrings.json
 dotnet pack packages/dotnet/src/ManacostLabs.Deckstrings/ManacostLabs.Deckstrings.csproj --configuration Release
 ```
