@@ -17,3 +17,4 @@ packages/php/vendor/
 packages/php/dist/
 packages/dotnet/**/bin/
 packages/dotnet/**/obj/
+/TestResults/

@@ -39,7 +39,7 @@ uv run --project packages/python --locked pytest packages/python/tests
 uv run --project packages/python --locked ruff check packages/python
 uv run --project packages/python --locked mypy packages/python/src
 
-dotnet test packages/dotnet/tests/ManacostLabs.Deckstrings.Tests/ManacostLabs.Deckstrings.Tests.csproj -c Release
+dotnet test --project packages/dotnet/tests/ManacostLabs.Deckstrings.Tests/ManacostLabs.Deckstrings.Tests.csproj -c Release
 dotnet run --project packages/dotnet/tests/ManacostLabs.Deckstrings.Compatibility/ManacostLabs.Deckstrings.Compatibility.csproj -c Release -- fixtures/deckstrings.json
 ```
 

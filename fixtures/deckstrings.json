@@ -2,6 +2,47 @@
   "$schema": "../spec/fixtures.schema.json",
   "valid": [
     {
+      "name": "standard-assemble",
+      "deckstring": "AAECAZICAt3YB6f3Bw6HnwT1gQewhwfIrgeqrwfWwAep2Af92QfK5wet9gfl9gep+AeggQicgggAAA==",
+      "deck": {
+        "format": 2,
+        "heroes": [274],
+        "cards": [[69511, 2], [114933, 2], [115632, 2], [120648, 2], [120746, 2], [122966, 2], [125993, 2], [126045, 1], [126205, 2], [127946, 2], [129837, 2], [129893, 2], [129959, 1], [130089, 2], [131232, 2], [131356, 2]],
+        "sideboardCards": []
+      }
+    },
+    {
+      "name": "wild-multiple-sideboard-owners",
+      "deckstring": "AAEBAZ8FBLmyAvmkBMekBp3dBw2l9QLMgQOHrgOStQTUvQTa0wSEpQXZ0AW5/gXi8Qa6lgea/AfagggAAQTX/gKd3QfzswbHpAb2swbHpAbo3gbHpAYAAA==",
+      "canonicalDeckstring": "AAEBAZ8FBLmyAvmkBMekBp3dBw2l9QLMgQOHrgOStQTUvQTa0wSEpQXZ0AW5/gXi8Qa6lgea/AfagggAAQTzswbHpAb2swbHpAbo3gbHpAbX/gKd3QcAAA==",
+      "deck": {
+        "format": 1,
+        "heroes": [671],
+        "cards": [[39225, 1], [47781, 2], [49356, 2], [55047, 2], [70265, 1], [72338, 2], [73428, 2], [76250, 2], [86660, 2], [92249, 2], [98105, 2], [102983, 1], [112866, 2], [117562, 2], [126621, 1], [130586, 2], [131418, 2]],
+        "sideboardCards": [[104947, 1, 102983], [104950, 1, 102983], [110440, 1, 102983], [48983, 1, 126621]]
+      }
+    },
+    {
+      "name": "standard-cthun",
+      "deckstring": "AAECAZICCqn1BqGBB8ODB6+HB6yIB4KYB+DAB+LAB+XEB/OJCAqunwTTngaqrwesrwfosQe+sgfXwAfX6Qf7iQi3jAgAAA==",
+      "deck": {
+        "format": 2,
+        "heroes": [274],
+        "cards": [[69550, 2], [102227, 2], [113321, 1], [114849, 1], [115139, 1], [115631, 1], [115756, 1], [117762, 1], [120746, 2], [120748, 2], [121064, 2], [121150, 2], [122967, 2], [122976, 1], [122978, 1], [123493, 1], [128215, 2], [132339, 1], [132347, 2], [132663, 2]],
+        "sideboardCards": []
+      }
+    },
+    {
+      "name": "standard-herald",
+      "deckstring": "AAECAfHhBA6H9gTRngahgQfDgwesiAeCmAf0qgePvgfQvweaxQfqyQeb1Ael+geLhggI1J4Ggf0GupUH0MUHi/oH2/oH+/sHvYwIAAA=",
+      "deck": {
+        "format": 2,
+        "heroes": [78065],
+        "cards": [[80647, 1], [102225, 1], [102228, 2], [114305, 2], [114849, 1], [115139, 1], [115756, 1], [117434, 2], [117762, 1], [120180, 1], [122639, 1], [122832, 1], [123546, 1], [123600, 2], [124138, 1], [125467, 1], [130315, 2], [130341, 1], [130395, 2], [130555, 2], [131851, 1], [132669, 2]],
+        "sideboardCards": []
+      }
+    },
+    {
       "name": "wild-basic",
       "deckstring": "AAEBAQcBBAMBAgMAAA==",
       "deck": {
